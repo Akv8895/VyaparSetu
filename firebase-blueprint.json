@@ -1,0 +1,370 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Authenticated shopkeeper or staff user profile",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "displayName": { "type": "string" },
+        "email": { "type": "string" },
+        "activeBusinessId": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp" }
+      },
+      "required": ["userId", "displayName", "email", "createdAt", "updatedAt"]
+    },
+    "Business": {
+      "title": "Business",
+      "description": "Multi-tenant wholesale business workspace",
+      "type": "object",
+      "properties": {
+        "ownerUid": { "type": "string" },
+        "memberUids": { "type": "array" },
+        "businessName": { "type": "string" },
+        "ownerName": { "type": "string" },
+        "phone": { "type": "string" },
+        "email": { "type": "string" },
+        "address": { "type": "string" },
+        "gstin": { "type": "string" },
+        "businessType": { "type": "string" },
+        "financialYear": { "type": "string" },
+        "preferredLanguage": { "type": "string", "enum": ["EN", "HI", "HINGLISH"] },
+        "invoicePrefix": { "type": "string" },
+        "nextInvoiceNumber": { "type": "integer" },
+        "multiWarehouseEnabled": { "type": "boolean" },
+        "subscriptionPlan": { "type": "string", "enum": ["TRIAL", "BASIC", "STANDARD", "PREMIUM"] },
+        "subscriptionStatus": { "type": "string", "enum": ["TRIAL", "ACTIVE", "EXPIRED"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerUid", "memberUids", "businessName", "ownerName", "phone", "businessType", "financialYear", "preferredLanguage", "invoicePrefix", "nextInvoiceNumber", "multiWarehouseEnabled", "subscriptionPlan", "subscriptionStatus", "createdAt", "updatedAt"]
+    },
+    "Warehouse": {
+      "title": "Warehouse",
+      "description": "Shop or godown location for multi-warehouse inventory",
+      "type": "object",
+      "properties": {
+        "businessId": { "type": "string" },
+        "ownerUid": { "type": "string" },
+        "memberUids": { "type": "array" },
+        "name": { "type": "string" },
+        "code": { "type": "string" },
+        "city": { "type": "string" },
+        "primaryLocation": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["businessId", "ownerUid", "memberUids", "name", "code", "city", "primaryLocation", "createdAt", "updatedAt"]
+    },
+    "Product": {
+      "title": "Product",
+      "description": "Wholesale catalog item with pricing, GST, and stock levels",
+      "type": "object",
+      "properties": {
+        "businessId": { "type": "string" },
+        "ownerUid": { "type": "string" },
+        "memberUids": { "type": "array" },
+        "name": { "type": "string" },
+        "sku": { "type": "string" },
+        "barcode": { "type": "string" },
+        "category": { "type": "string" },
+        "brand": { "type": "string" },
+        "description": { "type": "string" },
+        "unit": { "type": "string" },
+        "purchasePrice": { "type": "number" },
+        "sellingPrice": { "type": "number" },
+        "wholesalePrice": { "type": "number" },
+        "gstRate": { "type": "number" },
+        "openingStock": { "type": "number" },
+        "currentStock": { "type": "number" },
+        "minStockLevel": { "type": "number" },
+        "preferredSupplierId": { "type": "string" },
+        "preferredSupplierName": { "type": "string" },
+        "warehouseId": { "type": "string" },
+        "batchNumber": { "type": "string" },
+        "expiryDate": { "type": "string" },
+        "archived": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["businessId", "ownerUid", "memberUids", "name", "sku", "category", "unit", "purchasePrice", "sellingPrice", "wholesalePrice", "gstRate", "openingStock", "currentStock", "minStockLevel", "archived", "createdAt", "updatedAt"]
+    },
+    "StockTransaction": {
+      "title": "StockTransaction",
+      "description": "Immutable inventory ledger record",
+      "type": "object",
+      "properties": {
+        "businessId": { "type": "string" },
+        "ownerUid": { "type": "string" },
+        "memberUids": { "type": "array" },
+        "productId": { "type": "string" },
+        "productName": { "type": "string" },
+        "warehouseId": { "type": "string" },
+        "type": { "type": "string", "enum": ["OPENING", "PURCHASE", "SALE", "ADJUSTMENT", "TRANSFER", "RETURN"] },
+        "quantityDelta": { "type": "number" },
+        "previousStock": { "type": "number" },
+        "updatedStock": { "type": "number" },
+        "referenceId": { "type": "string" },
+        "referenceNumber": { "type": "string" },
+        "reason": { "type": "string" },
+        "actorUid": { "type": "string" },
+        "actorName": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["businessId", "ownerUid", "memberUids", "productId", "productName", "type", "quantityDelta", "previousStock", "updatedStock", "reason", "actorUid", "actorName", "createdAt"]
+    },
+    "Customer": {
+      "title": "Customer",
+      "description": "Wholesale buyer / retailer with udhaar credit limit and balance",
+      "type": "object",
+      "properties": {
+        "businessId": { "type": "string" },
+        "ownerUid": { "type": "string" },
+        "memberUids": { "type": "array" },
+        "name": { "type": "string" },
+        "businessName": { "type": "string" },
+        "phone": { "type": "string" },
+        "address": { "type": "string" },
+        "gstin": { "type": "string" },
+        "creditLimit": { "type": "number" },
+        "outstandingBalance": { "type": "number" },
+        "totalPurchases": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["businessId", "ownerUid", "memberUids", "name", "phone", "creditLimit", "outstandingBalance", "totalPurchases", "createdAt", "updatedAt"]
+    },
+    "Supplier": {
+      "title": "Supplier",
+      "description": "Distributor or manufacturer supplying stock",
+      "type": "object",
+      "properties": {
+        "businessId": { "type": "string" },
+        "ownerUid": { "type": "string" },
+        "memberUids": { "type": "array" },
+        "name": { "type": "string" },
+        "businessName": { "type": "string" },
+        "phone": { "type": "string" },
+        "address": { "type": "string" },
+        "gstin": { "type": "string" },
+        "outstandingBalance": { "type": "number" },
+        "totalSupplied": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["businessId", "ownerUid", "memberUids", "name", "phone", "outstandingBalance", "totalSupplied", "createdAt", "updatedAt"]
+    },
+    "SaleInvoice": {
+      "title": "SaleInvoice",
+      "description": "Sales invoice with line items, GST, and payment state",
+      "type": "object",
+      "properties": {
+        "businessId": { "type": "string" },
+        "ownerUid": { "type": "string" },
+        "memberUids": { "type": "array" },
+        "invoiceNumber": { "type": "string" },
+        "customerId": { "type": "string" },
+        "customerName": { "type": "string" },
+        "customerPhone": { "type": "string" },
+        "warehouseId": { "type": "string" },
+        "items": { "type": "array" },
+        "itemsSummary": { "type": "string" },
+        "subtotal": { "type": "number" },
+        "discountAmount": { "type": "number" },
+        "taxAmount": { "type": "number" },
+        "totalAmount": { "type": "number" },
+        "cogsAmount": { "type": "number" },
+        "paidAmount": { "type": "number" },
+        "balanceDue": { "type": "number" },
+        "paymentMethod": { "type": "string", "enum": ["CASH", "UPI", "BANK_TRANSFER", "CREDIT"] },
+        "status": { "type": "string", "enum": ["COMPLETED", "PARTIAL", "UNPAID", "CANCELLED", "RETURNED"] },
+        "createdByUid": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["businessId", "ownerUid", "memberUids", "invoiceNumber", "customerId", "customerName", "items", "itemsSummary", "subtotal", "discountAmount", "taxAmount", "totalAmount", "cogsAmount", "paidAmount", "balanceDue", "paymentMethod", "status", "createdByUid", "createdAt", "updatedAt"]
+    },
+    "PurchaseEntry": {
+      "title": "PurchaseEntry",
+      "description": "Supplier purchase bill and stock inward record",
+      "type": "object",
+      "properties": {
+        "businessId": { "type": "string" },
+        "ownerUid": { "type": "string" },
+        "memberUids": { "type": "array" },
+        "purchaseNumber": { "type": "string" },
+        "supplierId": { "type": "string" },
+        "supplierName": { "type": "string" },
+        "warehouseId": { "type": "string" },
+        "items": { "type": "array" },
+        "itemsSummary": { "type": "string" },
+        "subtotal": { "type": "number" },
+        "discountAmount": { "type": "number" },
+        "taxAmount": { "type": "number" },
+        "transportCost": { "type": "number" },
+        "totalAmount": { "type": "number" },
+        "paidAmount": { "type": "number" },
+        "balanceDue": { "type": "number" },
+        "paymentMethod": { "type": "string", "enum": ["CASH", "UPI", "BANK_TRANSFER", "CREDIT"] },
+        "status": { "type": "string", "enum": ["PAID", "PARTIAL", "UNPAID", "RETURNED"] },
+        "createdByUid": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["businessId", "ownerUid", "memberUids", "purchaseNumber", "supplierId", "supplierName", "items", "itemsSummary", "subtotal", "discountAmount", "taxAmount", "transportCost", "totalAmount", "paidAmount", "balanceDue", "paymentMethod", "status", "createdByUid", "createdAt", "updatedAt"]
+    },
+    "PaymentRecord": {
+      "title": "PaymentRecord",
+      "description": "Immutable customer receipt or supplier payment transaction",
+      "type": "object",
+      "properties": {
+        "businessId": { "type": "string" },
+        "ownerUid": { "type": "string" },
+        "memberUids": { "type": "array" },
+        "partyType": { "type": "string", "enum": ["CUSTOMER", "SUPPLIER"] },
+        "partyId": { "type": "string" },
+        "partyName": { "type": "string" },
+        "invoiceId": { "type": "string" },
+        "invoiceNumber": { "type": "string" },
+        "amount": { "type": "number" },
+        "method": { "type": "string", "enum": ["CASH", "UPI", "BANK_TRANSFER"] },
+        "direction": { "type": "string", "enum": ["IN", "OUT"] },
+        "notes": { "type": "string" },
+        "actorUid": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["businessId", "ownerUid", "memberUids", "partyType", "partyId", "partyName", "amount", "method", "direction", "actorUid", "createdAt"]
+    },
+    "ExpenseRecord": {
+      "title": "ExpenseRecord",
+      "description": "Operating business expense for accurate net profit accounting",
+      "type": "object",
+      "properties": {
+        "businessId": { "type": "string" },
+        "ownerUid": { "type": "string" },
+        "memberUids": { "type": "array" },
+        "title": { "type": "string" },
+        "category": { "type": "string", "enum": ["RENT", "SALARY", "TRANSPORT", "UTILITIES", "OTHER"] },
+        "amount": { "type": "number" },
+        "method": { "type": "string", "enum": ["CASH", "UPI", "BANK_TRANSFER"] },
+        "notes": { "type": "string" },
+        "actorUid": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["businessId", "ownerUid", "memberUids", "title", "category", "amount", "method", "actorUid", "createdAt"]
+    },
+    "StaffMember": {
+      "title": "StaffMember",
+      "description": "Business employee role and permissions",
+      "type": "object",
+      "properties": {
+        "businessId": { "type": "string" },
+        "ownerUid": { "type": "string" },
+        "memberUids": { "type": "array" },
+        "name": { "type": "string" },
+        "email": { "type": "string" },
+        "phone": { "type": "string" },
+        "role": { "type": "string", "enum": ["OWNER", "MANAGER", "SALES", "INVENTORY", "ACCOUNTANT"] },
+        "status": { "type": "string", "enum": ["INVITED", "ACTIVE"] },
+        "staffUid": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["businessId", "ownerUid", "memberUids", "name", "email", "role", "status", "createdAt", "updatedAt"]
+    },
+    "AuditLog": {
+      "title": "AuditLog",
+      "description": "Immutable business operation audit log",
+      "type": "object",
+      "properties": {
+        "businessId": { "type": "string" },
+        "ownerUid": { "type": "string" },
+        "memberUids": { "type": "array" },
+        "actorUid": { "type": "string" },
+        "actorName": { "type": "string" },
+        "action": { "type": "string" },
+        "entityType": { "type": "string" },
+        "entityId": { "type": "string" },
+        "summary": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["businessId", "ownerUid", "memberUids", "actorUid", "actorName", "action", "entityType", "summary", "createdAt"]
+    },
+    "AiChatMessage": {
+      "title": "AiChatMessage",
+      "description": "VyaparSetu AI Assistant conversation message",
+      "type": "object",
+      "properties": {
+        "businessId": { "type": "string" },
+        "ownerUid": { "type": "string" },
+        "memberUids": { "type": "array" },
+        "role": { "type": "string", "enum": ["USER", "ASSISTANT"] },
+        "text": { "type": "string" },
+        "actionType": { "type": "string" },
+        "actionSummary": { "type": "string" },
+        "executed": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["businessId", "ownerUid", "memberUids", "role", "text", "executed", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Authenticated user profile and active business pointer"
+    },
+    "/businesses/{businessId}": {
+      "schema": { "$ref": "#/entities/Business" },
+      "description": "Multi-tenant business workspace root"
+    },
+    "/businesses/{businessId}/warehouses/{warehouseId}": {
+      "schema": { "$ref": "#/entities/Warehouse" },
+      "description": "Business godowns and shop locations"
+    },
+    "/businesses/{businessId}/products/{productId}": {
+      "schema": { "$ref": "#/entities/Product" },
+      "description": "Business product catalog and stock levels"
+    },
+    "/businesses/{businessId}/stockTransactions/{txId}": {
+      "schema": { "$ref": "#/entities/StockTransaction" },
+      "description": "Traceable inventory movement ledger"
+    },
+    "/businesses/{businessId}/customers/{customerId}": {
+      "schema": { "$ref": "#/entities/Customer" },
+      "description": "Wholesale customers and udhaar balances"
+    },
+    "/businesses/{businessId}/suppliers/{supplierId}": {
+      "schema": { "$ref": "#/entities/Supplier" },
+      "description": "Wholesale suppliers and payable balances"
+    },
+    "/businesses/{businessId}/sales/{saleId}": {
+      "schema": { "$ref": "#/entities/SaleInvoice" },
+      "description": "Sales invoices and billing records"
+    },
+    "/businesses/{businessId}/purchases/{purchaseId}": {
+      "schema": { "$ref": "#/entities/PurchaseEntry" },
+      "description": "Purchase entries and supplier bills"
+    },
+    "/businesses/{businessId}/payments/{paymentId}": {
+      "schema": { "$ref": "#/entities/PaymentRecord" },
+      "description": "Customer collections and supplier payouts"
+    },
+    "/businesses/{businessId}/expenses/{expenseId}": {
+      "schema": { "$ref": "#/entities/ExpenseRecord" },
+      "description": "Operating business expenses"
+    },
+    "/businesses/{businessId}/staff/{staffId}": {
+      "schema": { "$ref": "#/entities/StaffMember" },
+      "description": "Staff roles and invitations"
+    },
+    "/businesses/{businessId}/auditLogs/{logId}": {
+      "schema": { "$ref": "#/entities/AuditLog" },
+      "description": "Security and financial audit trail"
+    },
+    "/businesses/{businessId}/aiMessages/{messageId}": {
+      "schema": { "$ref": "#/entities/AiChatMessage" },
+      "description": "Persisted Gemini business assistant history"
+    }
+  }
+}
